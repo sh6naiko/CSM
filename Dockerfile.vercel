@@ -11,7 +11,7 @@ RUN apt-get update \
     && docker-php-ext-install pdo_pgsql mbstring \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
-RUN printf 'upload_max_filesize=4M\npost_max_size=4.2M\nmax_file_uploads=1\nmemory_limit=256M\nmax_execution_time=60\n' > /usr/local/etc/php/conf.d/csm-vercel.ini
+RUN printf 'upload_max_filesize=4M\npost_max_size=5M\nmax_file_uploads=1\nmemory_limit=256M\nmax_execution_time=60\n' > /usr/local/etc/php/conf.d/csm-vercel.ini
 
 COPY --from=frontend /usr/local/bin/node /usr/local/bin/node
 COPY --from=frontend /build/node_modules /opt/csm-node-modules
